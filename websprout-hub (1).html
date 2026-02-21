@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Websprout Hub – Africa's Youth Tech Learning Community</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Websprout Hub is Africa's leading youth tech learning community. Join programs in Web Development, Data Analysis, Graphic Design, AI Tools, and Content Creation." />
+  <meta name="keywords" content="Websprout Hub, African youth tech, learn coding Africa, web development Nigeria, data analysis Africa, graphic design training, AI tools Africa, tech community, youth empowerment technology" />
+  <meta name="author" content="Websprout Hub" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d9e6e" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Websprout Hub – Africa's Youth Tech Learning Community" />
+  <meta property="og:description" content="Empowering African youth with in-demand digital skills. Join Websprout Hub today." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://websprouthub.com" />
+  <meta property="og:image" content="https://websprouthub.com/og-image.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Websprout Hub – Africa's Youth Tech Learning Community" />
+  <meta name="twitter:description" content="Empowering African youth with in-demand digital skills." />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://websprouthub.com" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #050e0a;
+      color: #e8f5ef;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ========== CSS VARIABLES ========== */
+    :root {
+      --green: #0fbe7c;
+      --green-dark: #0d9e6e;
+      --green-deeper: #076e4c;
+      --amber: #f5a623;
+      --coral: #ff5c5c;
+      --text: #e8f5ef;
+      --text-muted: #7ab396;
+      --bg: #050e0a;
+      --bg-card: #0b1f16;
+      --bg-card2: #0f2a1c;
+      --border: rgba(15,190,124,0.18);
+      --radius: 16px;
+      --shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    /* ========== NOISE TEXTURE ========== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ========== SCROLLBAR ========== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--green-dark); border-radius: 3px; }
+
+    /* ========== UTILITY ========== */
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; position: relative; z-index: 1; }
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #020c07;
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: #1dd68e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(15,190,124,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--green);
+      border: 1.5px solid var(--green);
+    }
+    .btn-outline:hover {
+      background: rgba(15,190,124,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ========== NAV ========== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background 0.3s, padding 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(5,14,10,0.95);
+      backdrop-filter: blur(20px);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 10px; height: 10px;
+      background: var(--green);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.6; }
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      padding: 10px 24px;
+      font-size: 0.9rem;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5,14,10,0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+    .mobile-menu.active { display: flex; }
+    .mobile-menu a {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--green); }
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+    }
+
+    /* ========== HERO ========== */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    /* Geo grid */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(15,190,124,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,190,124,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    /* Radial glow */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(15,190,124,0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-glow-left {
+      position: absolute;
+      bottom: -10%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 65%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15,190,124,0.1);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--green);
+      margin-bottom: 28px;
+      animation: fadeInUp 0.8s ease both;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      color: var(--text);
+      margin-bottom: 24px;
+      animation: fadeInUp 0.8s ease 0.1s both;
+    }
+    .hero-title .accent { color: var(--green); }
+    .hero-title .line-under {
+      position: relative;
+      display: inline-block;
+    }
+    .hero-title .line-under::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 2px;
+      width: 100%; height: 3px;
+      background: var(--amber);
+      border-radius: 2px;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 480px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+    .stat { }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .hero-visual {
+      position: relative;
+      animation: fadeInRight 1s ease 0.2s both;
+    }
+    .hero-card-stack {
+      position: relative;
+      height: 480px;
+    }
+    .hcard {
+      position: absolute;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hcard-main {
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      background: linear-gradient(135deg, #0b2018, #0f2d1e);
+      z-index: 3;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hcard-back1 {
+      top: 30%; left: 40%;
+      width: 280px;
+      transform: rotate(-6deg);
+      z-index: 2;
+      opacity: 0.7;
+    }
+    .hcard-back2 {
+      top: 40%; left: 55%;
+      width: 260px;
+      transform: rotate(5deg);
+      z-index: 1;
+      opacity: 0.5;
+    }
+    @keyframes float {
+      0%,100% { transform: translate(-50%,-50%) translateY(0); }
+      50% { transform: translate(-50%,-50%) translateY(-16px); }
+    }
+    .hcard-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.3rem;
+    }
+    .hcard-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hcard-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .hcard-progress {
+      margin-top: 16px;
+    }
+    .progress-bar-track {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--green);
+      animation: grow 2s ease 1s both;
+    }
+    @keyframes grow {
+      from { width: 0; }
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .floating-tag {
+      position: absolute;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      z-index: 10;
+      box-shadow: var(--shadow);
+    }
+    .tag1 { top: 8%; left: 0%; color: var(--amber); border-color: rgba(245,166,35,0.3); animation: floatTag 3s ease-in-out infinite; }
+    .tag2 { bottom: 20%; right: -5%; color: var(--green); animation: floatTag 3.5s ease-in-out 0.5s infinite; }
+    .tag3 { bottom: 8%; left: 5%; color: #a78bfa; border-color: rgba(167,139,250,0.3); animation: floatTag 2.8s ease-in-out 1s infinite; }
+    @keyframes floatTag {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ========== MARQUEE ========== */
+    .marquee-section {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background: rgba(15,190,124,0.03);
+      position: relative;
+      z-index: 1;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .marquee-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ========== ABOUT ========== */
+    #about { background: transparent; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-blob {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 440px;
+      border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+      background: linear-gradient(135deg, var(--green-deeper), #0b3d28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      animation: morphBlob 8s ease-in-out infinite;
+    }
+    @keyframes morphBlob {
+      0%,100% { border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; }
+      25% { border-radius: 55% 45% 40% 60% / 45% 55% 50% 50%; }
+      50% { border-radius: 60% 40% 45% 55% / 55% 50% 45% 50%; }
+      75% { border-radius: 45% 55% 60% 40% / 50% 50% 45% 55%; }
+    }
+    .blob-inner {
+      text-align: center;
+      padding: 40px;
+    }
+    .blob-emoji { font-size: 5rem; display: block; margin-bottom: 16px; }
+    .blob-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .blob-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; }
+    .about-badge-grid {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .mini-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .mini-badge-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .mini-badge-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .about-values {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .value-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .value-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(15,190,124,0.1);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .value-text h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .value-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ========== PROGRAMS ========== */
+    #programs { background: rgba(11,31,22,0.4); }
+    .programs-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .programs-header .section-desc { margin: 0 auto; }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .program-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: default;
+    }
+    .program-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--card-accent, var(--green));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .program-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      border-color: rgba(15,190,124,0.35);
+    }
+    .program-card:hover::before { transform: scaleX(1); }
+    .program-card.featured {
+      grid-column: span 1;
+      background: linear-gradient(135deg, #0c251a, #0f3322);
+      border-color: rgba(15,190,124,0.3);
+    }
+    .prog-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .prog-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .prog-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .prog-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .prog-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: rgba(15,190,124,0.1);
+      color: var(--green);
+      border: 1px solid rgba(15,190,124,0.2);
+    }
+    .prog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .prog-duration {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .prog-level {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    .prog-level.beginner { background: rgba(15,190,124,0.15); color: var(--green); }
+    .prog-level.intermediate { background: rgba(245,166,35,0.15); color: var(--amber); }
+    .prog-level.all { background: rgba(167,139,250,0.15); color: #a78bfa; }
+
+    /* ========== REGISTER ========== */
+    #register {
+      position: relative;
+    }
+    .register-wrap {
+      background: linear-gradient(135deg, #0b2018 0%, #091a12 50%, #0b2018 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .register-wrap::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(15,190,124,0.12) 0%, transparent 60%);
+    }
+    .register-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 60%);
+    }
+    .register-content { position: relative; z-index: 1; }
+    .register-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+    .register-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+    }
+    .register-features {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+    .reg-feat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .reg-feat-icon {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(15,190,124,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--green);
+    }
+    .btn-register {
+      padding: 18px 48px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 100px;
+      background: var(--green);
+      color: #020c07;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-register:hover {
+      background: #1dd68e;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(15,190,124,0.45);
+    }
+    .btn-register-arrow {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+    .btn-register:hover .btn-register-arrow { transform: translateX(4px); }
+    .register-note {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 0 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo { font-size: 1.4rem; margin-bottom: 16px; display: inline-flex; }
+    .footer-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .social-btn:hover {
+      background: var(--green);
+      color: #020c07;
+      border-color: var(--green);
+    }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--green); }
+    .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+    }
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-copy span { color: var(--green); }
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-bottom-links a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: var(--green); }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ========== INTERSECTION OBSERVER CLASSES ========== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .programs-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 70px 0; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .programs-grid { grid-template-columns: 1fr; }
+      .register-wrap { padding: 40px 24px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+      .register-features { flex-direction: column; align-items: center; gap: 16px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#home" class="logo">
+          <span class="logo-dot"></span>
+          Websprout🌱<span style="color:var(--green)">Hub</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#register">Register</a></li>
+        </ul>
+        <a href="#register" class="btn btn-primary nav-cta">Apply Now →</a>
+        <div class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+    <a href="#home" onclick="closeMobile()">Home</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#programs" onclick="closeMobile()">Programs</a>
+    <a href="#register" onclick="closeMobile()">Register</a>
+    <a href="#register" class="btn btn-primary" onclick="closeMobile()" style="font-size:1rem;">Apply Now →</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg">
+      <div class="hero-glow-left"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Now Enrolling  Cohort 3
+          </div>
+          <h1 class="hero-title">
+            Africa's Youth<br/>
+            <span class="accent">Tech</span> Learning<br/>
+            <span class="line-under">Movement</span>
+          </h1>
+          <p class="hero-desc">
+            Websprout Hub empowers young Africans with cutting-edge digital skills. From code to creativity  we build tomorrow's tech leaders, today.
+          </p>
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-primary">Start Learning Free →</a>
+            <a href="#programs" class="btn btn-outline">Explore Programs</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-num">2,400+</div>
+              <div class="stat-label">Students Trained</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">5</div>
+              <div class="stat-label">Tech Programs</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">15+</div>
+              <div class="stat-label">Countries Reached</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="hcard hcard-back1">
+              <div class="hcard-icon" style="background:rgba(167,139,250,0.15);">🎨</div>
+              <div class="hcard-title">Graphic Design</div>
+              <div class="hcard-desc">Brand identity, UI & visual storytelling</div>
+            </div>
+            <div class="hcard hcard-back2">
+              <div class="hcard-icon" style="background:rgba(245,166,35,0.15);">📊</div>
+              <div class="hcard-title">Data Analysis</div>
+              <div class="hcard-desc">Python, Excel & business intelligence</div>
+            </div>
+            <div class="hcard hcard-main">
+              <div class="hcard-icon" style="background:rgba(15,190,124,0.15);">💻</div>
+              <div class="hcard-title" style="color:var(--text)">Web Development</div>
+              <div class="hcard-desc">HTML · CSS · JavaScript · React</div>
+              <div class="hcard-progress">
+                <div class="progress-label">
+                  <span>Course Progress</span>
+                  <span style="color:var(--green)">73%</span>
+                </div>
+                <div class="progress-bar-track">
+                  <div class="progress-bar-fill" style="width:73%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-tag tag1">🔥 Trending: AI Tools</div>
+            <div class="floating-tag tag2">✅ 2,400+ Graduates</div>
+            <div class="floating-tag tag3">🌍 Pan-African Community</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="marquee-dot"></span>Web Development</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Data Analysis</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>AI Tools</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Graphic Design</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Content Creation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Youth Empowerment</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>African Tech Community</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Free Learning</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item"><span class="marquee-dot"></span>Web Development</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Data Analysis</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>AI Tools</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Graphic Design</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Content Creation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Youth Empowerment</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>African Tech Community</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Free Learning</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-blob">
+            <div class="blob-inner">
+              <span class="blob-emoji">🌱</span>
+              <div class="blob-text">Growing Africa's<br/>Tech Generation</div>
+              <div class="blob-sub">One learner at a time</div>
+            </div>
+          </div>
+          <div class="about-badge-grid">
+            <div class="mini-badge">
+              <div class="mini-badge-num">98%</div>
+              <div class="mini-badge-label">Completion Rate</div>
+            </div>
+            <div class="mini-badge">
+              <div class="mini-badge-num">Free</div>
+              <div class="mini-badge-label">Core Programs</div>
+            </div>
+            <div class="mini-badge">
+              <div class="mini-badge-num">3yrs</div>
+              <div class="mini-badge-label">Established</div>
+            </div>
+            <div class="mini-badge">
+              <div class="mini-badge-num">4.9★</div>
+              <div class="mini-badge-label">Student Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay: 0.15s;">
+          <span class="section-label">About Us</span>
+          <h2 class="section-title">Rooted in Africa.<br/>Built for the Future.</h2>
+          <p class="section-desc">
+            Websprout Hub is a youth led tech learning community on a mission to close the digital skills gap across Africa. We deliver practical, hands on training that gets young people job-ready and entrepreneurship ready.
+          </p>
+          <div class="about-values">
+            <div class="value-row">
+              <div class="value-icon">🎯</div>
+              <div class="value-text">
+                <h4>Practical-First Education</h4>
+                <p>No fluff  every lesson is project based and tied to real industry outcomes. Build a portfolio, not just a certificate.</p>
+              </div>
+            </div>
+            <div class="value-row">
+              <div class="value-icon">🤝</div>
+              <div class="value-text">
+                <h4>Community Driven Growth</h4>
+                <p>Learn alongside peers across 15+ African countries. Collaborate, mentor, and grow together in our vibrant Discord community.</p>
+              </div>
+            </div>
+            <div class="value-row">
+              <div class="value-icon">🚀</div>
+              <div class="value-text">
+                <h4>Accessible to Everyone</h4>
+                <p>Core programs are free. We believe economic barriers should never stop talent from thriving in the digital economy.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="section" id="programs">
+    <div class="container">
+      <div class="programs-header reveal">
+        <span class="section-label">What We Teach</span>
+        <h2 class="section-title">5 Programs. Infinite Possibilities.</h2>
+        <p class="section-desc">
+          Carefully curated tracks built for the African job market and global remote opportunities. Start from zero or level up your existing skills.
+        </p>
+      </div>
+
+      <div class="programs-grid">
+
+        <!-- Web Dev -->
+        <div class="program-card featured reveal" style="--card-accent:#0fbe7c;">
+          <div class="prog-icon" style="background:rgba(15,190,124,0.12);">💻</div>
+          <div class="prog-name">Web Development</div>
+          <div class="prog-desc">
+            Master the full frontend stack  HTML5, CSS3, JavaScript, and React. Build real websites clients will pay for. Learn deployment, Git, and responsive design.
+          </div>
+          <div class="prog-tags">
+            <span class="prog-tag">HTML & CSS</span>
+            <span class="prog-tag">JavaScript</span>
+            <span class="prog-tag">React</span>
+            <span class="prog-tag">Git</span>
+          </div>
+          <div class="prog-meta">
+            <span class="prog-duration">⏱ 12 Weeks</span>
+            <span class="prog-level beginner">Beginner Friendly</span>
+          </div>
+        </div>
+
+        <!-- Data Analysis -->
+        <div class="program-card reveal" style="--card-accent:#f5a623; transition-delay:0.1s;">
+          <div class="prog-icon" style="background:rgba(245,166,35,0.12);">📊</div>
+          <div class="prog-name">Data Analysis</div>
+          <div class="prog-desc">
+            Unlock the power of data with Python, Pandas, Excel, and Power BI. Learn to transform raw numbers into business-changing insights.
+          </div>
+          <div class="prog-tags">
+            <span class="prog-tag" style="background:rgba(245,166,35,0.1);color:var(--amber);border-color:rgba(245,166,35,0.2);">Python</span>
+            <span class="prog-tag" style="background:rgba(245,166,35,0.1);color:var(--amber);border-color:rgba(245,166,35,0.2);">Excel</span>
+            <span class="prog-tag" style="background:rgba(245,166,35,0.1);color:var(--amber);border-color:rgba(245,166,35,0.2);">Power BI</span>
+          </div>
+          <div class="prog-meta">
+            <span class="prog-duration">⏱ 10 Weeks</span>
+            <span class="prog-level intermediate">Intermediate</span>
+          </div>
+        </div>
+
+        <!-- Graphic Design -->
+        <div class="program-card reveal" style="--card-accent:#a78bfa; transition-delay:0.2s;">
+          <div class="prog-icon" style="background:rgba(167,139,250,0.12);">🎨</div>
+          <div class="prog-name">Graphic Design</div>
+          <div class="prog-desc">
+            Create stunning visuals with Canva, Adobe Illustrator, and Figma. Design logos, brand kits, social media content, and UI mockups.
+          </div>
+          <div class="prog-tags">
+            <span class="prog-tag" style="background:rgba(167,139,250,0.1);color:#a78bfa;border-color:rgba(167,139,250,0.2);">Canva Pro</span>
+            <span class="prog-tag" style="background:rgba(167,139,250,0.1);color:#a78bfa;border-color:rgba(167,139,250,0.2);">Figma</span>
+            <span class="prog-tag" style="background:rgba(167,139,250,0.1);color:#a78bfa;border-color:rgba(167,139,250,0.2);">Illustrator</span>
+          </div>
+          <div class="prog-meta">
+            <span class="prog-duration">⏱ 8 Weeks</span>
+            <span class="prog-level beginner">Beginner Friendly</span>
+          </div>
+        </div>
+
+        <!-- AI Tools -->
+        <div class="program-card reveal" style="--card-accent:#38bdf8; transition-delay:0.05s;">
+          <div class="prog-icon" style="background:rgba(56,189,248,0.12);">🤖</div>
+          <div class="prog-name">AI Tools</div>
+          <div class="prog-desc">
+            Learn to leverage ChatGPT, Claude, Midjourney, and automation tools to multiply your productivity. Prompt engineering, AI workflows, and real-world applications.
+          </div>
+          <div class="prog-tags">
+            <span class="prog-tag" style="background:rgba(56,189,248,0.1);color:#38bdf8;border-color:rgba(56,189,248,0.2);">Prompt Engineering</span>
+            <span class="prog-tag" style="background:rgba(56,189,248,0.1);color:#38bdf8;border-color:rgba(56,189,248,0.2);">Automation</span>
+            <span class="prog-tag" style="background:rgba(56,189,248,0.1);color:#38bdf8;border-color:rgba(56,189,248,0.2);">AI Workflows</span>
+          </div>
+          <div class="prog-meta">
+            <span class="prog-duration">⏱ 6 Weeks</span>
+            <span class="prog-level all">All Levels</span>
+          </div>
+        </div>
+
+        <!-- Content Creation -->
+        <div class="program-card reveal" style="--card-accent:#fb7185; transition-delay:0.15s;">
+          <div class="prog-icon" style="background:rgba(251,113,133,0.12);">✍️</div>
+          <div class="prog-name">Content Creation</div>
+          <div class="prog-desc">
+            Build your digital brand and monetize your creativity. Video editing, copywriting, social media strategy, podcasting, and YouTube growth.
+          </div>
+          <div class="prog-tags">
+            <span class="prog-tag" style="background:rgba(251,113,133,0.1);color:#fb7185;border-color:rgba(251,113,133,0.2);">Copywriting</span>
+            <span class="prog-tag" style="background:rgba(251,113,133,0.1);color:#fb7185;border-color:rgba(251,113,133,0.2);">Video Editing</span>
+            <span class="prog-tag" style="background:rgba(251,113,133,0.1);color:#fb7185;border-color:rgba(251,113,133,0.2);">Social Media</span>
+          </div>
+          <div class="prog-meta">
+            <span class="prog-duration">⏱ 8 Weeks</span>
+            <span class="prog-level beginner">Beginner Friendly</span>
+          </div>
+        </div>
+
+        <!-- CTA Card -->
+        <div class="program-card reveal" style="background:linear-gradient(135deg,#0c2018,#0a1810);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition-delay:0.25s;--card-accent:var(--green);">
+          <div style="font-size:3rem;margin-bottom:16px;">🌍</div>
+          <div class="prog-name" style="font-size:1.25rem;">Ready to Start?</div>
+          <div class="prog-desc" style="margin-bottom:24px;">Join thousands of African youth already building their tech careers with Websprout Hub.</div>
+          <a href="#register" class="btn btn-primary" style="width:100%;justify-content:center;">Apply for Free →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="section" id="register">
+    <div class="container">
+      <div class="register-wrap reveal">
+        <div class="register-content">
+          <span class="section-label">Enroll Today</span>
+          <h2 class="register-title">Your Tech Journey<br/>Starts <span style="color:var(--green)">Right Now</span></h2>
+          <p class="register-desc">
+            Complete our quick application and a Websprout Hub advisor will reach out within 24 hours to confirm your spot in the next cohort. No fees, no experience required.
+          </p>
+          <div class="register-features">
+            <div class="reg-feat">
+              <div class="reg-feat-icon">✓</div>
+              Free Core Programs
+            </div>
+            <div class="reg-feat">
+              <div class="reg-feat-icon">✓</div>
+              Certificate on Completion
+            </div>
+            <div class="reg-feat">
+              <div class="reg-feat-icon">✓</div>
+              Mentorship Included
+            </div>
+            <div class="reg-feat">
+              <div class="reg-feat-icon">✓</div>
+              Job Placement Support
+            </div>
+          </div>
+          <a
+            href="https://forms.gle/YOUR_GOOGLE_FORM_ID"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-register"
+          >
+            Apply Here
+            <span class="btn-register-arrow">→</span>
+          </a>
+          <p class="register-note">🔒 Applications reviewed within 24 hours · Limited spots per cohort</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="logo-dot"></span>
+            Websprout<span style="color:var(--green)">Hub</span>
+          </a>
+          <p class="footer-desc">
+            Africa's youth tech learning movement. Empowering the next generation of digital creators, builders, and innovators across the continent.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn" aria-label="Twitter/X">𝕏</a>
+            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+            <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="#programs">Web Development</a></li>
+            <li><a href="#programs">Data Analysis</a></li>
+            <li><a href="#programs">Graphic Design</a></li>
+            <li><a href="#programs">AI Tools</a></li>
+            <li><a href="#programs">Content Creation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#programs">Our Programs</a></li>
+            <li><a href="#register">Apply Now</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Partnerships</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 <span>Websprout Hub</span>. Built with 💚 for African Youth.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => mobileMenu.classList.add('active'));
+    mobileClose.addEventListener('click', () => mobileMenu.classList.remove('active'));
+    function closeMobile() { mobileMenu.classList.remove('active'); }
+
+    // Intersection observer for reveal animations
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth active nav link highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navAnchors.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--green)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
